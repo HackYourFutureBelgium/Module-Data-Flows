@@ -15,3 +15,8 @@ test("two numbers returns the sum of the numbers", function () {
 test("three numbers returns the sum of the numbers", function () {
     expect(add("1,2,3")).toBe(6);
 });
+
+test("six numbers returns the sum of the numbers", function () {
+    expect(add("1,2,3,4,5,6")).toBe(21);
+});
+
