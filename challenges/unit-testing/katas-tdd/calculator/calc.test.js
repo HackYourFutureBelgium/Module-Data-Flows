@@ -24,3 +24,12 @@ test("ignore numbers greater than 1000", () => {
     expect(add("2,1021")).toBe(2);
 });
 
+test("throws error for negative numbers", () => {
+    expect(() => add('1, -2, 3')).toThrow('negatives not allowed: -2');
+});
+
+test('throws error with all negatives listed', () => {
+    expect(() => add('-1, -2, -3')).toThrow('negatives not allowed: -1, -2, -3');
+});
+
+
