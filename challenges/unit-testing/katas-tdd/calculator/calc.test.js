@@ -7,3 +7,11 @@ test("empty string returns 0", function () {
 test("single number returns the number", function () {
     expect(add("1")).toBe(1);
 });
+
+test("two numbers returns the sum of the numbers", function () {
+    expect(add("1,2")).toBe(3);
+});
+
+test("three numbers returns the sum of the numbers", function () {
+    expect(add("1,2,3")).toBe(6);
+});
