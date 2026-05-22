@@ -4,6 +4,7 @@ function add(numbers) {
   return numbers
     .split(",")
     .map(Number)
+    .filter(num => num <= 1000)
     .reduce((sum, num) =>  sum + num, 0);
 }
 
