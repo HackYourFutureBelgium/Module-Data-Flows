@@ -14,7 +14,6 @@ const saying = process.argv.slice(2).join(" ") || "Hello World!";
 
 let topLine = "_";
 let bottomLine = "-";
-let saying = "";
 
 // 3. Make a cow that takes a string
 
@@ -41,3 +40,5 @@ function cowsay(text) {
 //4. Pipe argument into cowsay function and return a cow
 
 // how will you log this to the console?
+
+cowsay(saying);
