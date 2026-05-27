@@ -6,6 +6,12 @@
 
 // 1. Make  a command line interface.
 
+const readline = require('readline');
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
 // 2. Make supplies for our speech bubble
 
 // 3. Make a cow that takes a string
