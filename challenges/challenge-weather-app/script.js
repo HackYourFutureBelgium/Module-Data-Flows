@@ -187,6 +187,12 @@ async function loadWeather(event) {
   }
 }
 
+// Set a default city (e.g., London) in the input field when the page loads.
+window.addEventListener('load', () => {
+    cityInput.value = 'London';
+    loadWeather(); // Load weather for the default city immediately.
+});
+
 // event listener for the form submission (when the "Go" button is clicked or Enter is pressed).
 searchForm.addEventListener('submit', loadWeather);
 
