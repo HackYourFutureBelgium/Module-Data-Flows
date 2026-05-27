@@ -8,6 +8,8 @@
 
 // how will you accept arguments?
 
+const saying = process.argv.slice(2).join(' ') || 'Hello World!';
+
 // 2. Make supplies for our speech bubble
 
 let topLine = '_';
