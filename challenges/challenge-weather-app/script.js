@@ -43,6 +43,31 @@ async function getWeather(city) {
   };
 }
 
+// function to fetch photos from Unsplash API based on a query (weather description).
+async function getPhotos(query) {
+  // ensure the Access Key is available from the global CONFIG object.
+  if (!window.CONFIG || !window.CONFIG.unsplashKey) {
+    throw new Error("Unsplash Access Key is not configured!");
+  }
+
+  // construct the API URL with the query and Access Key.
+  const url = `https://api.unsplash.com/search/photos?query=${query}&client_id=${window.CONFIG.unsplashKey}`;
+
+  // make the API request.
+  const response = await fetch(url);
+
+  // handle HTTP errors.
+  if (!response.ok) {
+    throw new Error(`Error fetching photos: ${response.statusText}`);
+  }
+
+  // parse the JSON response.
+  const data = await response.json();
+
+  // return the array of photo results.
+  return data.results; // array of photo objects with urls
+}
+
 // event listener for the search form.
 searchForm.addEventListener('submit', async (e) => {
   e.preventDefault(); // Prevent the default form submission.
