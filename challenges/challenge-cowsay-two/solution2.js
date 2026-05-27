@@ -32,3 +32,8 @@ function cowsay(text) {
 
 // 4. Use readline to get a string from the terminal 
 // (with a prompt so it's clearer what we want)
+
+rl.question('What should the cow say? ', (answer) => {
+  cowsay(answer || 'Moooo');
+  rl.close();
+});
