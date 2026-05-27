@@ -135,6 +135,7 @@ function displayPhotos(photos, description, city, temp) {
   });
 }
 
+
 // event listener for the search form.
 searchForm.addEventListener('submit', async (e) => {
   e.preventDefault(); // Prevent the default form submission.
@@ -157,4 +158,35 @@ searchForm.addEventListener('submit', async (e) => {
     conditionsP.textContent = "Error fetching weather data.";
   }
 });
+
+// main asynchronous function to orchestrate fetching weather and photos.
+async function loadWeather(event) {
+  // prevent default form submission behavior (page reload).
+  if (event) event.preventDefault();
+
+  // get the city name from the input field, removing leading/trailing whitespace.
+  const city = cityInput.value.trim();
+
+  // if the city input is empty, alert the user and stop execution.
+  if (!city) {
+    alert('Please enter a city name.');
+    return;
+  }
+
+  try {
+    // fetch weather data for the specified city.
+    const weatherData = await getWeather(city);
+    // fetch photos based on the weather description.
+    const photos = await getPhotos(weatherData.description);
+    // display all fetched information on the page.
+    displayPhotos(photos, weatherData.description, weatherData.city, weatherData.temp);
+  } catch (error) {
+    // catch and display any errors during the fetching/display process.
+    console.error(error);
+    alert('Error: ' + error.message);
+  }
+}
+
+// event listener for the form submission (when the "Go" button is clicked or Enter is pressed).
+searchForm.addEventListener('submit', loadWeather);
 
